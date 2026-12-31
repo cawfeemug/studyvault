@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Create an account</h1>
+<form class="card" method="post">
+  <label>Name <input name="display_name" maxlength="100" required autocomplete="name"></label>
+  <label>Email <input type="email" name="email" maxlength="255" required autocomplete="email"></label>
+  <label>Password (at least 8 characters)
+    <input type="password" name="password" minlength="8" maxlength="72" required autocomplete="new-password"></label>
+  <button>Create account</button>
+</form>
+<p>Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+{% endblock %}

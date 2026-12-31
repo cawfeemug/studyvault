@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Shared files</h1>
+<form class="card upload" method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+  <label>Upload notes or past papers (up to 10 MB) <input type="file" name="file" id="file" required></label>
+  <button>Upload</button>
+</form>
+{% if files %}
+<div class="scroll">
+<table>
+  <thead><tr><th>Name</th><th>Uploaded by</th><th>Size</th><th>Date (UTC)</th><th></th></tr></thead>
+  <tbody>
+  {% for f in files %}
+  <tr>
+    <td class="name">{{ f.original_name }}</td>
+    <td>{{ f.uploader }}</td>
+    <td>{{ f.size_bytes | filesizeformat(true) }}</td>
+    <td>{{ f.uploaded_at.strftime('%d %b %Y, %H:%M') }}</td>
+    <td class="actions">
+      <a href="{{ url_for('download', file_id=f.id) }}">Download</a>
+      {% if f.owner_id == session.user_id %}
+      <form method="post" action="{{ url_for('delete', file_id=f.id) }}"><button class="plain danger">Delete</button></form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>No files yet. Upload the first one.</p>
+{% endif %}
+<script>
+  // Stop an oversized file before it is sent. The server checks the size again.
+  const input = document.getElementById('file');
+  input.addEventListener('change', () => {
+    const tooBig = input.files[0] && input.files[0].size > 10 * 1024 * 1024;
+    input.setCustomValidity(tooBig ? 'That file is larger than the 10 MB limit.' : '');
+    input.reportValidity();
+  });
+</script>
+{% endblock %}

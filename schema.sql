@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INT NOT NULL AUTO_INCREMENT,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  display_name VARCHAR(100) NOT NULL,
+  created_at DATETIME NOT NULL,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS files (
+  id INT NOT NULL AUTO_INCREMENT,
+  owner_id INT NOT NULL,
+  original_name VARCHAR(255) NOT NULL,
+  s3_key VARCHAR(512) NOT NULL UNIQUE,
+  size_bytes BIGINT NOT NULL,
+  content_type VARCHAR(100) NOT NULL,
+  uploaded_at DATETIME NOT NULL,
+  PRIMARY KEY (id),
+  FOREIGN KEY (owner_id) REFERENCES users(id)
+);
