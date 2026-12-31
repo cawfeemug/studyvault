@@ -46,4 +46,3 @@ The tests need a MySQL database whose name contains `test`. Its tables are empti
 ## Credits
 
 Libraries: Flask, Gunicorn, PyMySQL, bcrypt, boto3, cryptography (tests: pytest, moto).
-AI disclosure: the first version of the code and scripts was written with Claude (Anthropic).
